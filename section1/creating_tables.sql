@@ -14,3 +14,11 @@ SELECT * FROM cities;
 
 SELECT name || ', ' || country
 FROM cities;
+
+SELECT country,population from cities;
+SELECT CONCAT(name,country) as location from cities;
+SELECT CONCAT(upper(name),', ',upper(country)) as location from cities;
+
+SELECT name,area from cities where population > 4000;
+SELECT name,area from cities where area between 2000 and 7000;
+SELECT name,area from cities where name not in ('Shanghai','Tokyo');
