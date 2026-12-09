@@ -20,3 +20,15 @@ select user_id from orders where product_id=3
 ) as o
 on o.user_id=users.id;
 
+SELECT id from orders where product_id in (
+select id from products where price/weight>50
+);
+
+SELECT name,price from products where price> (
+select avg(price) from products
+);
+
+SELECT name,department from products
+where department not in(
+select department from products where price<100
+);
