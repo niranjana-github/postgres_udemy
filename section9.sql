@@ -32,3 +32,34 @@ SELECT name,department from products
 where department not in(
 select department from products where price<100
 );
+
+SELECT name,department,price from products
+where price> all(
+select price from products where department='Industrial'
+);
+
+SELECT name,department,price from products
+where price> some(
+select price from products where department='Industrial'
+);
+
+
+select name,department,price from products as p1 
+where p1.price=(
+    select max(price) from products as p2
+    where p1.department=p2.department
+);
+
+SELECT p1.name, (
+select count(*) from orders as o1 where o1.product_id=p1.id
+) from products as p1;
+
+    select (
+    select max(price) from products
+    )/(select avg(price) from products);
+
+ select 
+    (select max(price) from products)as max_price,
+    (select avg(price) from products) as avg_price;
+--without from
+
